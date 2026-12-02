@@ -1,0 +1,27 @@
+/* auth-email.css - Email/Password panel inside the existing sign-in dialog.
+   Uses the site's colour tokens, so light and dark mode both work. */
+.email-auth { margin: 16px 0 4px; }
+.email-auth h3 { margin: 0 0 4px; font-family: var(--font-head); font-size: 1.1rem; }
+.email-auth .hint { margin-bottom: 10px; }
+.ea-form { display: grid; gap: 4px; }
+.ea-form label { font-weight: 650; font-size: 0.9rem; margin-top: 8px; }
+.ea-form input {
+  width: 100%; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 12px;
+  font: inherit; font-size: 0.97rem; background: #fbfcff; color: var(--text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.ea-form input:hover { border-color: #aebfd6; background: #fff; }
+.ea-form input:focus { outline: none; border-color: var(--teal-500); background: #fff; box-shadow: 0 0 0 4px rgba(18, 181, 162, 0.2); }
+html[data-theme="dark"] .ea-form input { background: #0a1429; color: var(--text); }
+html[data-theme="dark"] .ea-form input:hover,
+html[data-theme="dark"] .ea-form input:focus { background: #0c1830; }
+.ea-form .btn { margin-top: 12px; width: 100%; }
+.ea-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 0.9rem; }
+.ea-link { background: none; border: 0; padding: 2px 0; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.ea-link:hover { text-decoration-thickness: 2px; }
+.ea-status { min-height: 1.4em; margin: 10px 0 0; font-size: 0.9rem; color: var(--muted); }
+.ea-status.error { color: var(--error-text); }
+.ea-status.ok { color: var(--teal-700); }
+.ea-divider { display: flex; align-items: center; gap: 10px; margin: 16px 0 0; color: var(--muted); font-size: 0.85rem; }
+.ea-divider::before, .ea-divider::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+@media (max-width: 480px) { .ea-links { flex-direction: column; } }

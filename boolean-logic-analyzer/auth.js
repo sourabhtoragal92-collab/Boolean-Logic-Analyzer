@@ -1,5 +1,5 @@
 /* ==========================================================================
-   auth.js  -  real Firebase Authentication (Google + GitHub popup sign-in)
+   auth.js  -  real Firebase Authentication (Google + GitHub popup sign-in; email/password lives in auth-email.js)
 
    - Reads its settings from firebase-config.js (never contains secrets).
    - The Firebase SDK is loaded from Google's CDN only when the config has been
@@ -73,7 +73,7 @@
   };
 
   function setBusy(busy) {
-    ['googleBtn', 'githubBtn'].forEach((id) => { $(id).disabled = busy; $(id).setAttribute('aria-busy', busy ? 'true' : 'false'); });
+    ['googleBtn', 'githubBtn', 'eaSubmit'].forEach((id) => { $(id).disabled = busy; $(id).setAttribute('aria-busy', busy ? 'true' : 'false'); });
   }
 
   async function signIn(kind) {
@@ -124,7 +124,8 @@
   $('googleBtn').addEventListener('click', () => signIn('google'));
   $('githubBtn').addEventListener('click', () => signIn('github'));
   $('signOutBtn').addEventListener('click', signOut);
-  window.BLA_AUTH = { signIn, signOut };
+  // loadFirebase/toUser are shared with auth-email.js so there is only ONE Firebase app and ONE auth listener.
+  window.BLA_AUTH = { signIn, signOut, loadFirebase, toUser, configured, httpOk, ERRORS };
 
   /* ---- start-up: restore a previous session if Firebase is usable ---- */
   if (!STATE.canSignIn) {

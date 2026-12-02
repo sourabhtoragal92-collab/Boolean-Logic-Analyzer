@@ -52,3 +52,16 @@ It is **ignored while Firebase is unconfigured** (so you can never lock yourself
 | `auth/account-exists-with-different-credential` | Same email already used with the other provider; sign in with that one |
 | GitHub: "redirect_uri mismatch" | Callback URL on GitHub must exactly equal the one Firebase shows |
 | "Could not load the Firebase sign-in library" | No internet / CDN blocked; guest access still works |
+
+---
+
+## Email / Password sign-in (Assignment 12)
+
+Registration, login and "Forgot password?" are in the same sign-in dialog (code: `auth-email.js`, style: `auth-email.css`).
+
+1. Firebase Console -> Authentication -> Sign-in method -> **Email/Password** must be enabled (it already is for this project).
+2. Registration uses `createUserWithEmailAndPassword()` and then `updateProfile()` to save the name. New accounts appear in Authentication -> Users.
+3. Login uses `signInWithEmailAndPassword()`; "Forgot password?" uses `sendPasswordResetEmail()`.
+4. Passwords are only sent to Firebase Authentication. They are not stored in Firestore, localStorage or anywhere in this site.
+5. `firebase-config.js` is unchanged by this upgrade. Keep your real values there (the same ones Google sign-in already uses).
+6. Tests: `node tests/auth-email-browser-tests.js` (uses a mocked Firebase, so it needs no network or real account).
